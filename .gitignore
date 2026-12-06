@@ -3,3 +3,6 @@
 /.venv
 .python-version
 __pycache__
+# base de escaneos local (se crea al iniciar desde data/crear_scans.sql)
+data/scans.db
+data/scans.db.backup_*

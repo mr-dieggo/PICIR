@@ -64,7 +64,7 @@ pip install pyside6 python-nmap paramiko
 python src/main.py
 ```
 
-Ejecútalo desde la raíz del repositorio: la base de escaneos se busca en `data/scans.db`. Para usar `-O` o `-sU` en Linux, inicia la aplicación con `sudo`.
+Ejecútalo desde la raíz del repositorio: la base de escaneos se busca en `data/scans.db` y, si no existe, se crea vacía al iniciar a partir de `data/crear_scans.sql`. Para usar `-O` o `-sU` en Linux, inicia la aplicación con `sudo`.
 
 ## Estructura
 

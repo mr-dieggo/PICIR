@@ -1,6 +1,23 @@
+import os
 import sqlite3
 from typing import Optional, List, Dict, Any
-from core.constants import DB_NAME
+from core.constants import DB_NAME, DB_SCHEMA
+
+
+def ensure_database() -> None:
+    """Crea la base de escaneos con el esquema de DB_SCHEMA si todavía no existe.
+
+    La base no se versiona: cada instalación parte vacía.
+    """
+    os.makedirs(os.path.dirname(DB_NAME), exist_ok=True)
+    with sqlite3.connect(DB_NAME) as conn:
+        exists = conn.execute(
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'escaneos'"
+        ).fetchone()
+        if exists:
+            return
+        with open(DB_SCHEMA, encoding="utf-8") as schema:
+            conn.executescript(schema.read())
 
 
 class RecordManager:
